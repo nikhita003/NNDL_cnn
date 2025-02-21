@@ -1,0 +1,50 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: fnc_prob_parameters_test
+      id: fnc_prob_parameters_test
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: fnc_prob_parameters_test
+        setup-command: sudo -H pip3 install numpy
+        command: python3 fnc_prob_parameters_test.py
+        timeout: 2
+        max-score: 1
+    - name: fnc_prob_wider_test
+      id: fnc_prob_wider_test
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: fnc_prob_wider_test
+        setup-command: sudo -H pip3 install numpy
+        command: python3 fnc_prob_wider_test.py
+        timeout: 2
+        max-score: 2
+    - name: fnc_prob_deeper_test
+      id: fnc_prob_deeper_test
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: fnc_prob_deeper_test
+        setup-command: sudo -H pip3 install numpy
+        command: python3 fnc_prob_deeper_test.py
+        timeout: 2
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        FNC_PROB_PARAMETERS_TEST_RESULTS: "${{steps.fnc_prob_parameters_test.outputs.result}}"
+        FNC_PROB_WIDER_TEST_RESULTS: "${{steps.fnc_prob_wider_test.outputs.result}}"
+        FNC_PROB_DEEPER_TEST_RESULTS: "${{steps.fnc_prob_deeper_test.outputs.result}}"
+      with:
+        runners: fnc_prob_parameters_test,fnc_prob_wider_test,fnc_prob_deeper_test
