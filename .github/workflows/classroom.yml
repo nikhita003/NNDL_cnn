@@ -27,7 +27,7 @@ jobs:
       uses: classroom-resources/autograding-command-grader@v1
       with:
         test-name: fnc_prob_wider_test
-        setup-command: sudo -H pip3 install numpy
+        setup-command: sudo -H pip3 install numpy torch
         command: python3 fnc_prob_wider_test.py
         timeout: 2
         max-score: 2
@@ -36,7 +36,7 @@ jobs:
       uses: classroom-resources/autograding-command-grader@v1
       with:
         test-name: fnc_prob_deeper_test
-        setup-command: sudo -H pip3 install numpy
+        setup-command: sudo -H pip3 install numpy torch
         command: python3 fnc_prob_deeper_test.py
         timeout: 2
         max-score: 2
